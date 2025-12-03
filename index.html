@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Music Recommender</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-mark">ML</div>
+          <div class="logo-text">
+            <span class="logo-title">Music Lab</span>
+            <span class="logo-subtitle">Smart recommendations</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-section="home">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-section="liked">
+            <span class="nav-icon">❤️</span>
+            <span>Liked songs</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </button>
+          <button class="nav-item" data-section="profile">
+            <span class="nav-icon">👤</span>
+            <span>My page</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-tag">
+            <span class="tag-label">Prototype</span>
+            <span class="tag-desc">Frontend only — ML coming soon</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h1 id="page-title">Home</h1>
+            <p id="page-subtitle">
+              Explore how ML can learn your taste and recommend the next song you’ll love.
+            </p>
+          </div>
+          <div class="topbar-right">
+            <div class="pill pill-success">
+              <span class="pill-dot"></span>
+              ML engine: not connected
+            </div>
+          </div>
+        </header>
+
+        <section class="section" id="section-home">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Recommended for you</h2>
+                <span class="badge">Demo data</span>
+              </div>
+              <p class="card-description">
+                These tracks simulate what your ML model might output based on your likes, skips, and replay patterns.
+              </p>
+              <div id="recommendation-list" class="list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>How the model will work</h2>
+              </div>
+              <ol class="steps">
+                <li>
+                  <span class="step-title">Collect feedback</span>
+                  <span class="step-desc">
+                    Track likes, skips, replays, and listening time for each song.
+                  </span>
+                </li>
+                <li>
+                  <span class="step-title">Learn your taste</span>
+                  <span class="step-desc">
+                    Train an ML model to embed users and tracks into a shared
+                    vector space.
+                  </span>
+                </li>
+                <li>
+                  <span class="step-title">Recommend similar tracks</span>
+                  <span class="step-desc">
+                    Recommend songs that are close to your preference vector.
+                  </span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="section hidden" id="section-liked">
+          <div class="card">
+            <div class="card-header">
+              <h2>Liked songs</h2>
+              <span class="badge badge-soft">Local only</span>
+            </div>
+            <p class="card-description">
+              In this prototype your likes are stored only in the browser (no backend yet).
+            </p>
+            <div id="liked-list" class="list"></div>
+          </div>
+        </section>
+
+        <section class="section hidden" id="section-settings">
+          <div class="card">
+            <div class="card-header">
+              <h2>Settings</h2>
+            </div>
+            <div class="settings-group">
+              <h3>Recommendation demo</h3>
+              <label class="field">
+                <span class="field-label">Exploration vs. familiarity</span>
+                <input
+                  type="range"
+                  id="slider-exploration"
+                  min="0"
+                  max="1"
+                  step="0.1"
+                  value="0.4"
+                />
+                <span class="field-hint">
+                  Lower values show safer, similar tracks. Higher values add more diversity.
+                </span>
+              </label>
+
+              <label class="field checkbox-field">
+                <input type="checkbox" id="checkbox-only-liked" />
+                <span>
+                  Only recommend songs similar to my liked songs (demo filter in frontend).
+                </span>
+              </label>
+            </div>
+
+            <div class="settings-group">
+              <h3>Developer notes</h3>
+              <p class="card-description">
+                This UI is ready for you to plug in a real ML backend. Replace the demo data
+                in <code>script.js</code> with API calls to your model and update the
+                recommendation rendering logic.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section hidden" id="section-profile">
+          <div class="card">
+            <div class="card-header">
+              <h2>My page</h2>
+            </div>
+            <div class="profile">
+              <div class="profile-main">
+                <div class="avatar-large">N</div>
+                <div>
+                  <h3 class="profile-name">Demo User</h3>
+                  <p class="profile-subtitle">
+                    Future: connect real accounts, history, and personalized stats.
+                  </p>
+                </div>
+              </div>
+              <div class="profile-grid">
+                <div class="stat">
+                  <span class="stat-label">Total demo likes</span>
+                  <span class="stat-value" id="stat-total-likes">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Genres explored</span>
+                  <span class="stat-value" id="stat-genres">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Energy preference</span>
+                  <span class="stat-value" id="stat-energy">–</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
